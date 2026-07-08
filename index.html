@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fases de la Luna</title>
+
+<style>
+
+/*=================================================
+                CONFIGURACIÓN GENERAL
+=================================================*/
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+background:linear-gradient(180deg,#090B1F,#141B41,#1D2254);
+
+color:white;
+
+overflow-x:hidden;
+
+line-height:1.7;
+
+}
+
+/*=================================================
+                FONDO DE ESTRELLAS
+=================================================*/
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background-image:
+
+radial-gradient(white 1px, transparent 1px),
+
+radial-gradient(white 1px, transparent 1px),
+
+radial-gradient(#b8c6ff 2px, transparent 2px),
+
+radial-gradient(#ffffff 1.5px, transparent 1.5px);
+
+background-size:
+
+140px 140px,
+
+180px 180px,
+
+220px 220px,
+
+280px 280px;
+
+background-position:
+
+0 0,
+
+50px 100px,
+
+120px 40px,
+
+200px 180px;
+
+opacity:.35;
+
+animation:estrellas 120s linear infinite;
+
+z-index:-1;
+
+}
+
+@keyframes estrellas{
+
+from{
+
+transform:translateY(0px);
+
+}
+
+to{
+
+transform:translateY(-400px);
+
+}
+
+}
+
+/*=================================================
+                HEADER
+=================================================*/
+
+header{
+
+background:linear-gradient(135deg,#17153B,#2E236C,#433D8B);
+
+padding:45px 20px;
+
+text-align:center;
+
+box-shadow:0 5px 20px rgba(0,0,0,.4);
+
+}
+
+header h1{
+
+font-size:3rem;
+
+margin-bottom:15px;
+
+}
+
+header p{
+
+font-size:18px;
+
+max-width:800px;
+
+margin:auto;
+
+color:#d7dcff;
+
+}
+
+nav{
+
+margin-top:25px;
+
+}
+
+nav a{
+
+text-decoration:none;
+
+color:white;
+
+margin:12px;
+
+font-weight:bold;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#b8c6ff;
+
+}
+
+/*=================================================
+                CONTENEDOR
+=================================================*/
+
+.container{
+
+width:90%;
+
+max-width:1200px;
+
+margin:auto;
+
+}
+
+/*=================================================
+                HERO
+=================================================*/
+
+.hero{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+gap:40px;
+
+padding:70px 0;
+
+flex-wrap:wrap;
+
+}
+
+.hero-text{
+
+flex:1;
+
+}
+
+.hero-text h2{
+
+font-size:2.2rem;
+
+margin-bottom:20px;
+
+color:#A9C6FF;
+
+}
+
+.hero-text p{
+
+margin-bottom:20px;
+
+font-size:17px;
+
+}
+
+.hero-image{
+
+flex:1;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:170px;
+
+animation:luna 4s ease-in-out infinite;
+
+}
+
+@keyframes luna{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-18px);
+
+}
+
+100%{
+
+transform:translateY(0px);
+
+}
+
+}
+
+/*=================================================
+                BOTONES
+=================================================*/
+
+button{
+
+background:#6C63FF;
+
+color:white;
+
+border:none;
+
+padding:13px 24px;
+
+border-radius:10px;
+
+font-size:16px;
+
+cursor:pointer;
+
+transition:.3s;
+
+margin:6px;
+
+}
+
+button:hover{
+
+background:#8C7DFF;
+
+transform:scale(1.05);
+
+}
+
+/*=================================================
+                TÍTULOS
+=================================================*/
+
+section h2{
+
+text-align:center;
+
+margin-bottom:35px;
+
+font-size:2rem;
+
+color:#A9C6FF;
+
+}
+
+/*=================================================
+                TARJETAS
+=================================================*/
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+
+margin-top:40px;
+
+}
+
+.card{
+
+background:#181F47;
+
+padding:25px;
+
+border-radius:18px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.35);
+
+transition:.4s;
+
+}
+
+.card:hover{
+
+transform:translateY(-10px);
+
+background:#232C66;
+
+}
+
+.card h3{
+
+font-size:45px;
+
+text-align:center;
+
+margin-bottom:10px;
+
+}
+
+.card h4{
+
+text-align:center;
+
+margin-bottom:12px;
+
+color:#9BC4FF;
+
+}
+
+/*=================================================
+                INFORMACIÓN
+=================================================*/
+
+#infoFase{
+
+background:#181F47;
+
+padding:30px;
+
+border-radius:18px;
+
+margin-top:30px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.35);
+
+}
+
+#infoFase h3{
+
+font-size:30px;
+
+margin-bottom:15px;
+
+color:#A9C6FF;
+
+}
+
+.botones{
+
+margin-top:30px;
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+/*=================================================
+            BARRA DE PROGRESO
+=================================================*/
+
+.barra{
+
+width:100%;
+
+height:28px;
+
+background:#0C1030;
+
+border-radius:30px;
+
+overflow:hidden;
+
+margin:30px 0;
+
+}
+
+#progreso{
+
+width:12.5%;
+
+height:100%;
+
+background:linear-gradient(90deg,#6C63FF,#C2B6FF);
+
+transition:.5s;
+
+}
+
+/*=================================================
+                SERVICIOS
+=================================================*/
+
+.services{
+
+margin-top:80px;
+
+}
+
+.service-list{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+
+gap:25px;
+
+}
+
+.service{
+
+background:#181F47;
+
+padding:25px;
+
+border-radius:18px;
+
+transition:.3s;
+
+}
+
+.service:hover{
+
+background:#232C66;
+
+}
+
+/*=================================================
+                QUIZ
+=================================================*/
+
+.quiz{
+
+margin-top:70px;
+
+background:#181F47;
+
+padding:30px;
+
+border-radius:18px;
+
+text-align:center;
+
+}
+
+.quiz p{
+
+margin:15px 0;
+
+}
+
+/*=================================================
+                FORMULARIO
+=================================================*/
+
+form{
+
+margin-top:70px;
+
+background:#181F47;
+
+padding:35px;
+
+border-radius:18px;
+
+}
+
+input,
+
+textarea{
+
+width:100%;
+
+padding:15px;
+
+margin:10px 0;
+
+border:none;
+
+border-radius:10px;
+
+background:#0F1435;
+
+color:white;
+
+}
+
+textarea{
+
+height:120px;
+
+resize:none;
+
+}
+
+#mensaje{
+
+margin-top:15px;
+
+font-weight:bold;
+
+}
+
+/*=================================================
+                FOOTER
+=================================================*/
+
+footer{
+
+margin-top:80px;
+
+background:#17153B;
+
+padding:30px;
+
+text-align:center;
+
+color:#d5dbff;
+
+}
+
+/*=================================================
+                RESPONSIVE
+=================================================*/
+
+@media(max-width:768px){
+
+header h1{
+
+font-size:2.2rem;
+
+}
+
+.hero{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.hero-image{
+
+font-size:120px;
+
+}
+
+section h2{
+
+font-size:1.7rem;
+
+}
+
+}
+
+@media(max-width:768px){
+
+header h1{
+
+font-size:2.2rem;
+
+}
+
+.hero{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+.hero-image{
+
+font-size:120px;
+
+}
+
+section h2{
+
+font-size:1.7rem;
+
+}
+
+}
+
+/*=========================================
+        TRANSICIONES SUAVES
+=========================================*/
+
+#infoFase{
+
+transition:all .6s ease;
+
+}
+
+.card,
+.service,
+button{
+
+transition:.35s ease;
+
+}
+
+.fade{
+
+opacity:0;
+
+transform:translateY(15px);
+
+}
+
+.show{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🌙 Fases de la Luna</h1>
+
+<p>
+Explora el fascinante ciclo lunar, conoce las ocho fases de la Luna,
+descubre cómo se producen y pon a prueba tus conocimientos mediante
+actividades interactivas desarrolladas con HTML, CSS y JavaScript.
+</p>
+
+<nav>
+
+<a href="#inicio">Inicio</a>
+
+<a href="#informacion">Fases</a>
+
+<a href="#ciclo">Ciclo Lunar</a>
+
+<a href="#servicios">Características</a>
+
+<a href="#quiz">Quiz</a>
+
+<a href="#contacto">Contacto</a>
+
+</nav>
+
+<div style="text-align:center;margin-top:20px;">
+
+<label>🎨 Tema:</label>
+
+<select id="tema" onchange="cambiarTema()">
+
+<option value="espacial">Azul Espacial</option>
+
+<option value="morado">Azul Morado</option>
+
+<option value="oscuro">Noche Profunda</option>
+
+</select>
+
+</div>
+
+</header>
+
+<div class="container">
+
+<section class="hero" id="inicio">
+
+<div class="hero-text">
+
+<h2>El viaje de la Luna alrededor de la Tierra</h2>
+
+<p>
+
+La Luna tarda aproximadamente <strong>29,5 días</strong> en completar un
+ciclo lunar. Durante este recorrido observamos diferentes fases debido
+a la posición relativa entre la Tierra, la Luna y el Sol.
+
+</p>
+
+<button onclick="mostrarFaseAleatoria()">
+
+🌙 Descubrir una fase
+
+</button>
+
+<p id="resultado" style="margin-top:20px;font-size:20px;"></p>
+
+</div>
+
+<div class="hero-image">
+
+🌕
+
+</div>
+
+</section>
+
+<!--=================================================
+            INFORMACIÓN DE LAS FASES
+==================================================-->
+
+<section id="informacion">
+
+<h2>Las 8 fases de la Luna</h2>
+
+<div id="infoFase">
+
+<h3 id="tituloFase">🌑 Luna Nueva</h3>
+
+<p id="descripcionFase">
+
+La Luna Nueva ocurre cuando la Luna se encuentra entre la Tierra y el Sol.
+Su lado iluminado no puede verse desde nuestro planeta, por lo que parece
+desaparecer del cielo nocturno. Es el inicio de un nuevo ciclo lunar.
+
+</p>
+
+</div>
+
+<div class="botones">
+
+<button onclick="cambiarFase(0)">🌑 Nueva </button>
+<button onclick="cambiarFase(1)">🌒 Creciente </button>
+<button onclick="cambiarFase(2)"> 🌓 Cuarto Creciente </button>
+<button onclick="cambiarFase(3)"> 🌔 Gibosa Creciente </button>
+<button onclick="cambiarFase(4)"> 🌕 Llena </button>
+<button onclick="cambiarFase(5)"> 🌖 Gibosa Menguante </button>
+<button onclick="cambiarFase(6)"> 🌗 Cuarto Menguante </button>
+<button onclick="cambiarFase(7)"> 🌘 Menguante </button>
+
+</div>
+
+</section>
+
+<!--=================================================
+                CICLO LUNAR
+==================================================-->
+
+<section id="ciclo">
+
+<h2>Ciclo Lunar</h2>
+
+<p>
+
+Cada fase representa aproximadamente una octava parte del ciclo lunar.
+La barra siguiente muestra el avance del ciclo dependiendo de la fase
+seleccionada.
+
+</p>
+
+<div class="barra">
+
+<div id="progreso"></div>
+
+</div>
+
+</section>
+
+<!--=================================================
+                DATOS CURIOSOS
+==================================================-->
+
+<section>
+
+<h2>Datos Curiosos</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>🌍</h3>
+
+<h4>Siempre la misma cara</h4>
+
+<p>
+
+La Luna tarda el mismo tiempo en girar sobre su eje que en dar una vuelta
+alrededor de la Tierra, por eso siempre observamos el mismo hemisferio.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🚀</h3>
+
+<h4>Primera visita</h4>
+
+<p>
+
+En 1969 el ser humano llegó por primera vez a la Luna durante la misión
+Apollo 11, marcando un hecho histórico para la exploración espacial.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🌊</h3>
+
+<h4>Mareas</h4>
+
+<p>
+
+La fuerza gravitacional de la Luna provoca las mareas en los océanos,
+afectando diariamente el nivel del agua en las costas.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>✨</h3>
+
+<h4>Brillo</h4>
+
+<p>
+
+La Luna no produce luz propia; refleja la luz del Sol. Dependiendo del
+ángulo de iluminación observamos las distintas fases.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--=================================================
+            TARJETAS INFORMATIVAS
+==================================================-->
+
+<section>
+
+<h2>Más información sobre la Luna</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<h3>🛰️</h3>
+
+<h4>Satélite Natural</h4>
+
+<p>
+
+La Luna es el único satélite natural de la Tierra y se encuentra a una
+distancia promedio de 384.400 kilómetros.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🌑</h3>
+
+<h4>Eclipses</h4>
+
+<p>
+
+Los eclipses solares y lunares ocurren cuando el Sol, la Tierra y la Luna
+se alinean en determinadas posiciones.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🌡️</h3>
+
+<h4>Temperatura</h4>
+
+<p>
+
+La temperatura puede superar los 120°C durante el día y descender hasta
+-170°C durante la noche lunar.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>⛰️</h3>
+
+<h4>Superficie</h4>
+
+<p>
+
+Su superficie está formada por enormes cráteres, montañas y llanuras
+llamadas mares lunares.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--=================================================
+        CARACTERÍSTICAS Y APLICACIONES
+==================================================-->
+
+<section id="servicios" class="services">
+
+<h2>Características y aplicaciones</h2>
+
+<div class="service-list">
+
+<div class="service">
+
+<h3>🌊 Influencia en las mareas</h3>
+
+<p>
+
+La gravedad de la Luna provoca las mareas altas y bajas en los océanos,
+fenómeno fundamental para muchos ecosistemas marinos.
+
+</p>
+
+</div>
+
+<div class="service">
+
+<h3>📅 Calendarios</h3>
+
+<p>
+
+Muchas culturas desarrollaron calendarios lunares utilizando las fases
+como referencia para medir el paso del tiempo.
+
+</p>
+
+</div>
+
+<div class="service">
+
+<h3>🌾 Agricultura</h3>
+
+<p>
+
+Diversos agricultores utilizan las fases lunares para planificar siembras,
+podas y cosechas según las tradiciones agrícolas.
+
+</p>
+
+</div>
+
+<div class="service">
+
+<h3>🔭 Astronomía</h3>
+
+<p>
+
+El estudio de la Luna ha permitido comprender mejor la formación del
+Sistema Solar y el comportamiento de los cuerpos celestes.
+
+</p>
+
+</div>
+
+<div class="service">
+
+<h3>🚀 Exploración espacial</h3>
+
+<p>
+
+La Luna es uno de los principales objetivos de las agencias espaciales
+para futuras bases científicas y misiones hacia Marte.
+
+</p>
+
+</div>
+
+<div class="service">
+
+<h3>🌌 Observación nocturna</h3>
+
+<p>
+
+Las fases lunares influyen en el brillo del cielo nocturno y en la
+observación de estrellas y otros cuerpos celestes.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!--=================================================
+                    QUIZ
+==================================================-->
+
+<section id="quiz" class="quiz">
+
+<h2>🧠 Quiz sobre las fases de la Luna</h2>
+
+<p id="pregunta">
+¿Cuál es la fase en la que la Luna se observa completamente iluminada desde la Tierra?
+</p>
+
+<div style="margin-top:20px;">
+
+<button onclick="responder('A')">
+A. 🌕 Luna Llena
+</button>
+
+<button onclick="responder('B')">
+B. 🌑 Luna Nueva
+</button>
+
+<button onclick="responder('C')">
+C. 🌒 Luna Creciente
+</button>
+
+<button onclick="responder('D')">
+D. 🌘 Luna Menguante
+</button>
+
+</div>
+
+<p id="resultadoQuiz"
+style="margin-top:25px;font-size:20px;font-weight:bold;">
+</p>
+
+</section>
+
+<!--=================================================
+                FORMULARIO
+==================================================-->
+
+<section id="contacto">
+
+<h2>Contáctanos</h2>
+
+<form id="formulario">
+
+<input
+type="text"
+id="nombre"
+placeholder="Escribe tu nombre">
+
+<input
+type="email"
+id="correo"
+placeholder="Correo electrónico">
+
+<textarea
+id="comentario"
+placeholder="Escribe tu comentario">
+</textarea>
+
+<button type="submit">
+
+Enviar comentario
+
+</button>
+
+<p id="mensaje"></p>
+
+</form>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 Página educativa sobre las fases de la Luna.
+Desarrollada con HTML, CSS y JavaScript.
+
+</p>
+
+</footer>
+
+<!--=================================================
+                JAVASCRIPT
+==================================================-->
+
+<script>
+
+const fases=[
+
+{
+
+nombre:"🌑 Luna Nueva",
+
+descripcion:"La Luna Nueva ocurre cuando la Luna se ubica entre la Tierra y el Sol. Desde nuestro planeta no observamos la parte iluminada porque mira hacia el Sol. Marca el inicio de un nuevo ciclo lunar."
+
+},
+
+{
+
+nombre:"🌒 Luna Creciente",
+
+descripcion:"En esta fase comienza a observarse una pequeña franja iluminada. Cada noche aumenta la parte visible debido al movimiento de la Luna alrededor de la Tierra."
+
+},
+
+{
+
+nombre:"🌓 Cuarto Creciente",
+
+descripcion:"La mitad de la Luna aparece iluminada. Se llama cuarto creciente porque ha recorrido aproximadamente una cuarta parte de su órbita."
+
+},
+
+{
+
+nombre:"🌔 Gibosa Creciente",
+
+descripcion:"Más de la mitad de la superficie visible está iluminada. La Luna continúa aumentando su brillo antes de llegar a la Luna Llena."
+
+},
+
+{
+
+nombre:"🌕 Luna Llena",
+
+descripcion:"Toda la cara visible aparece iluminada porque la Tierra se encuentra entre el Sol y la Luna. Es la fase más brillante del ciclo lunar."
+
+},
+
+{
+
+nombre:"🌖 Gibosa Menguante",
+
+descripcion:"Después de la Luna Llena comienza a disminuir la parte iluminada. Aún puede verse la mayor parte de su superficie brillante."
+
+},
+
+{
+
+nombre:"🌗 Cuarto Menguante",
+
+descripcion:"Solo la mitad de la Luna permanece iluminada, pero ahora la parte brillante disminuye cada noche."
+
+},
+
+{
+
+nombre:"🌘 Luna Menguante",
+
+descripcion:"La franja iluminada es cada vez más pequeña hasta desaparecer nuevamente y dar paso a otra Luna Nueva."
+
+}
+
+];
+
+let faseActual=0;
+
+function cambiarFase(indice){
+
+const cuadro=document.getElementById("infoFase");
+
+cuadro.classList.add("fade");
+
+setTimeout(function(){
+
+faseActual=indice;
+
+document.getElementById("tituloFase").innerHTML=fases[indice].nombre;
+
+document.getElementById("descripcionFase").innerHTML=fases[indice].descripcion;
+
+document.getElementById("progreso").style.width=((indice+1)*12.5)+"%";
+
+cuadro.classList.remove("fade");
+
+cuadro.classList.add("show");
+
+setTimeout(function(){
+
+cuadro.classList.remove("show");
+
+},500);
+
+},250);
+
+}
+
+function mostrarFaseAleatoria(){
+
+let numero=Math.floor(Math.random()*fases.length);
+
+document.getElementById("resultado").innerHTML=
+
+"Hoy descubriste: <strong>"+fases[numero].nombre+"</strong>";
+
+cambiarFase(numero);
+
+}
+
+function cambiarTema(){
+
+let tema=document.getElementById("tema").value;
+
+if(tema=="espacial"){
+
+document.body.style.background=
+"linear-gradient(180deg,#090B1F,#141B41,#1D2254)";
+
+}
+
+else if(tema=="morado"){
+
+document.body.style.background=
+"linear-gradient(180deg,#251047,#442D72,#6750A4)";
+
+}
+
+else{
+
+document.body.style.background=
+"linear-gradient(180deg,#020202,#0A0A0A,#1A1A1A)";
+
+}
+
+}
+
+/*=================================================
+            FUNCIÓN DEL QUIZ
+==================================================*/
+
+function responder(opcion){
+
+const resultado=document.getElementById("resultadoQuiz");
+
+if(opcion==="A"){
+
+resultado.innerHTML="✅ ¡Correcto! La Luna Llena es la fase en la que observamos toda la cara iluminada de la Luna.";
+
+resultado.style.color="#8CFF98";
+
+}
+
+else{
+
+resultado.innerHTML="❌ Respuesta incorrecta. La respuesta correcta es la opción A: 🌕 Luna Llena.";
+
+resultado.style.color="#FF9E9E";
+
+}
+
+}
+
+/*=================================================
+        VALIDACIÓN DEL FORMULARIO
+==================================================*/
+
+document.getElementById("formulario").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let nombre=document.getElementById("nombre").value.trim();
+
+let correo=document.getElementById("correo").value.trim();
+
+let comentario=document.getElementById("comentario").value.trim();
+
+let mensaje=document.getElementById("mensaje");
+
+if(nombre==="" || correo==="" || comentario===""){
+
+mensaje.innerHTML="⚠️ Por favor completa todos los campos.";
+
+mensaje.style.color="#FFD966";
+
+return;
+
+}
+
+const expresion=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!expresion.test(correo)){
+
+mensaje.innerHTML="⚠️ Ingresa un correo electrónico válido.";
+
+mensaje.style.color="#FFD966";
+
+return;
+
+}
+
+mensaje.innerHTML="✅ ¡Gracias por tu comentario! Tu información fue enviada correctamente.";
+
+mensaje.style.color="#8CFF98";
+
+this.reset();
+
+});
+
+/*=================================================
+        CARGAR PRIMERA FASE
+==================================================*/
+window.onload=function(){
+
+cambiarFase(0);
+
+};
+
+</script>
+
+</body>
+
+</html>
